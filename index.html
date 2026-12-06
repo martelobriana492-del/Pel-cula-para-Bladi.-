@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dos meses de una bonita casualidad 🖤</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --vino: #641c2d;
+  --negro: #171313;
+  --dorado: #c5a46d;
+  --papel: #e8d8b9;
+  --marron: #806448;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--negro);
+  color: var(--papel);
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  padding: 35px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: appear 1s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PORTADA */
+
+#intro {
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse, #49202a 0%, #171313 75%);
+}
+
+.cinema {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 25px;
+}
+
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  background:
+    repeating-linear-gradient(90deg,
+    #390b18 0px, #721e32 18px,
+    #4c101f 35px, #851f37 48px);
+  box-shadow: inset 0 0 35px #16050a;
+  transition: transform 2s ease-in-out;
+}
+
+.curtain.left {
+  left: 0;
+  border-right: 4px solid var(--dorado);
+}
+
+.curtain.right {
+  right: 0;
+  border-left: 4px solid var(--dorado);
+}
+
+#intro.open .curtain.left {
+  transform: translateX(-100%);
+}
+
+#intro.open .curtain.right {
+  transform: translateX(100%);
+}
+
+.poster {
+  max-width: 480px;
+  width: 100%;
+  padding: 38px 20px;
+  border: 2px solid var(--dorado);
+  outline: 1px solid var(--dorado);
+  outline-offset: 8px;
+  background: rgba(20, 13, 14, .85);
+  position: relative;
+}
+
+.poster .small {
+  color: var(--dorado);
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+
+.poster h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--dorado);
+  font-size: clamp(34px, 9vw, 53px);
+  line-height: 1.15;
+  font-weight: 500;
+  margin: 25px 0;
+}
+
+.poster p {
+  font-size: 22px;
+  font-style: italic;
+}
+
+.ornament {
+  color: var(--dorado);
+  font-size: 26px;
+  margin: 18px;
+}
+
+.gold-button {
+  background: var(--dorado);
+  color: var(--negro);
+  border: none;
+  padding: 14px 25px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+  transition: .3s;
+}
+
+.gold-button:hover {
+  background: var(--papel);
+  transform: scale(1.04);
+}
+
+/* ESCENAS */
+
+.scene-card {
+  width: 100%;
+  max-width: 620px;
+  padding: 35px 24px;
+  border: 1px solid var(--dorado);
+  background: linear-gradient(145deg, #21191a, #120f10);
+  box-shadow: 0 0 35px #000;
+}
+
+.scene-number {
+  color: var(--dorado);
+  letter-spacing: 5px;
+  font-size: 14px;
+}
+
+.scene-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 8vw, 43px);
+  font-weight: 500;
+  color: var(--dorado);
+  margin: 25px 0;
+}
+
+.scene-card .divider {
+  color: var(--dorado);
+  font-size: 24px;
+  margin: 20px;
+}
+
+.scene-card p {
+  font-size: 22px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.scene-date {
+  color: var(--dorado);
+  font-size: 32px;
+  letter-spacing: 5px;
+  margin-top: 25px;
+}
+
+.scene-subtitle {
+  color: var(--dorado);
+  letter-spacing: 2px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.progress {
+  width: 100%;
+  max-width: 300px;
+  height: 3px;
+  background: #493a32;
+  margin: 25px auto 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--dorado);
+  transition: width .4s;
+}
+
+/* CARTA */
+
+#letter {
+  background:
+    radial-gradient(ellipse, #4b2029, #171313 75%);
+}
+
+.letter-paper {
+  max-width: 650px;
+  width: 100%;
+  padding: 35px 25px;
+  background: var(--papel);
+  color: #39251c;
+  box-shadow: 0 0 35px #000;
+  border: 7px double var(--marron);
+}
+
+.letter-paper h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 33px;
+  font-style: italic;
+  color: #641c2d;
+}
+
+.letter-paper p {
+  text-align: justify;
+  font-size: 20px;
+  line-height: 1.65;
+}
+
+.signature {
+  text-align: right !important;
+  font-style: italic;
+  margin-top: 35px;
+}
+
+.black-heart {
+  color: #171313;
+}
+
+/* CRÉDITOS */
+
+#credits {
+  background:
+    radial-gradient(ellipse, #382027, #090808 80%);
+}
+
+.credits-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: var(--dorado);
+}
+
+.credits-text {
+  font-size: 23px;
+  line-height: 1.8;
+}
+
+.credits-small {
+  color: var(--dorado);
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+@media(max-width: 480px) {
+  .scene-card { padding: 28px 20px; }
+  .scene-card p { font-size: 20px; }
+  .letter-paper { padding: 28px 20px; }
+  .letter-paper p { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<section id="intro" class="screen active">
+  <div class="cinema">
+    <div class="poster">
+      <div class="small">UNA PRODUCCIÓN ESPECIAL</div>
+      <div class="ornament">✦ ─── ✦</div>
+      <h1>Dos meses de una bonita casualidad</h1>
+      <p>Una historia de Bry y Bladi</p>
+      <div class="ornament">♥</div>
+      <div class="small">ESTRENO · 6 DE DICIEMBRE</div>
+      <button class="gold-button" onclick="startMovie()">
+        ▶ REPRODUCIR PELÍCULA
+      </button>
+    </div>
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+  </div>
+</section>
+
+<!-- ESCENAS -->
+<section id="scenes" class="screen">
+  <div class="scene-card">
+    <div class="scene-number" id="sceneNumber"></div>
+    <div class="divider">✦</div>
+    <h2 id="sceneTitle"></h2>
+    <p id="sceneText"></p>
+    <div id="sceneExtra"></div>
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <button class="gold-button" id="nextButton" onclick="nextScene()">
+      SIGUIENTE ESCENA →
+    </button>
+  </div>
+</section>
+
+<!-- CARTA FINAL -->
+<section id="letter" class="screen">
+  <div class="letter-paper">
+    <div style="color:#806448;letter-spacing:4px;font-size:13px">
+      UNA CARTA PARA TI
+    </div>
+    <h2>Hay cosas que no caben en un «te amo»</h2>
+    <div style="font-size:25px;color:#641c2d">♥</div>
+
+    <p>Mi amor:</p>
+
+    <p>
+      A veces quisiera encontrar las palabras exactas para explicarte
+      todo lo que significas para mí, pero siento que ningún texto
+      sería suficiente para expresar lo que llevo dentro de mi corazón.
+    </p>
+
+    <p>
+      Quiero que sepas que eres una persona demasiado especial para mí.
+      Me encanta tenerte en mi vida, saber que cuento contigo y sentir
+      que tengo a alguien que me quiere tan bonito como tú lo haces.
+      No sabes lo feliz que me hace recibir tu amor, tus palabras,
+      tus detalles y esas pequeñas cosas que quizás para ti parecen
+      simples, pero que para mí significan muchísimo.
+    </p>
+
+    <p>
+      Hay tantas cosas de ti que me encantan. Me encanta tu manera
+      de tratarme, cómo logras hacerme sentir querida y la tranquilidad
+      que me da saber que tu cariño es sincero. Admiro muchas cosas
+      de ti, incluso esas que quizás tú mismo no notas.
+    </p>
+
+    <p>
+      No quiero que nunca dudes de lo importante que eres para mí.
+      Quiero que tengas presente que aquí tienes a alguien que te
+      quiere de verdad, que desea verte feliz, que quiere apoyarte
+      en tus días buenos y acompañarte en los no tan buenos.
+      No tienes que ser perfecto para hacerme feliz; para mí,
+      lo importante es que podamos seguir siendo nosotros,
+      aprendiendo y creciendo juntos.
+    </p>
+
+    <p>
+      Sé que todavía nos faltan muchísimas cosas por vivir.
+      Sueño con el día en que la distancia deje de ser parte
+      de nuestra historia y podamos compartir esos momentos
+      que tantas veces imaginamos. Quiero abrazarte, reír contigo,
+      crear recuerdos y vivir a tu lado todas esas pequeñas cosas
+      que hoy tanto esperamos.
+    </p>
+
+    <p>
+      Si pudiera pedir un deseo para nosotros, sería que nunca
+      nos falten las ganas de elegirnos, de cuidarnos, de escucharnos
+      y de seguir construyendo este amor. Que pasen los meses y que
+      podamos mirar atrás, recordar todo lo que hemos vivido
+      y sentirnos orgullosos de no habernos rendido ante la distancia.
+    </p>
+
+    <p>
+      Gracias por ser tú, por llegar a mi vida y por darme tantas
+      razones para sonreír. Ojalá pudiera hacerte sentir, aunque
+      fuera por un instante, todo el amor que siento por ti.
+    </p>
+
+    <p>
+      Te amo más de lo que muchas veces consigo expresar con palabras.
+      Y si hay algo que quiero que recuerdes siempre, es que eres
+      una de mis casualidades más bonitas y una de las personas
+      que más feliz me hace tener en mi vida.
+    </p>
+
+    <p>
+      Por estos dos meses, por los que vienen y por todo lo bonito
+      que todavía nos espera.
+    </p>
+
+    <p class="signature">
+      Con todo mi amor,<br><br>
+      DE: Bry<br>
+      PARA: Bladi, el amor de mi vida. <span class="black-heart">♥</span>
+    </p>
+  </div>
+
+  <button class="gold-button" onclick="showCredits()">
+    VER CRÉDITOS FINALES
+  </button>
+</section>
+
+<!-- CRÉDITOS -->
+<section id="credits" class="screen">
+  <div class="credits-small">UNA HISTORIA QUE CONTINÚA...</div>
+  <div class="ornament">✦</div>
+  <h1 class="credits-title">FIN...</h1>
+  <p class="credits-text">
+    Por ahora. <span class="black-heart">♥</span>
+  </p>
+  <p class="credits-text">
+    Porque nuestra historia todavía tiene muchas páginas por escribir.
+  </p>
+  <div class="ornament">✦ ─── ✦</div>
+  <p class="credits-small">PROTAGONIZADA POR</p>
+  <h2 style="color:var(--dorado);font-family:'Playfair Display',serif">
+    BRY & BLADI
+  </h2>
+  <p class="credits-small">6 · 10 · 2026</p>
+  <p class="credits-text" style="font-style:italic">
+    Dos meses de una bonita casualidad.
+  </p>
+  <button class="gold-button" onclick="restartMovie()">
+    ↻ VOLVER A VER
+  </button>
+</section>
+
+<script>
+const scenes = [
+  {
+    title: "Una bonita casualidad",
+    text: "Todo comenzó con una amistad. Éramos amigos, casi no hablábamos y, cuando lo hacíamos, terminábamos peleando. En ese momento no imaginaba que aquella persona con la que tanto discutía terminaría convirtiéndose en alguien tan especial para mí."
+  },
+  {
+    title: "Sin darme cuenta…",
+    text: "Con el tiempo comenzamos a hablar más y más. Aquellas conversaciones que antes casi no existían se volvieron parte de mis días. Y sin darme cuenta, algo comenzó a crecer dentro de mi corazón, algo que todavía no sabía reconocer, pero que poco a poco me hacía sentir que tú eras diferente."
+  },
+  {
+    title: "Y entonces me lo dijiste…",
+    text: "Entre tantas conversaciones, risas y pequeños momentos, llegó un día que no esperaba. Me había enojado contigo y pensaba dejar de hablarte, pero terminaste diciéndome algo que jamás imaginé escuchar de ti: que sentías algo por mí. Y quién diría que aquella confesión sería el comienzo de algo tan bonito."
+  },
+  {
+    title: "Y comenzó nuestro nosotros",
+    text: "Me preguntaste si podíamos intentarlo juntos y poco a poco fuimos acercándonos más. Seguimos hablando, conociéndonos y dejando que aquello que sentíamos creciera. Hasta que llegó el 6 de octubre, una fecha que siempre tendrá un lugar especial en mi corazón: el día en que me pediste que fuera tu novia.",
+    extra: true
+  },
+  {
+    title: "Un amor que crece",
+    text: "Si hay algo que agradezco de tenerte en mi vida es saber que me amas de la misma manera en que yo te amo a ti. Gracias por tratarme tan hermoso, por hacerme sentir querida y por demostrarme cada día que tu amor por mí crece un poquito más. No sabes lo bonito que es poder recibir un amor que también nace de tu corazón. Y si algo deseo, es que sigamos creciendo juntos. ♥"
+  }
+];
+
+let currentScene = 0;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startMovie() {
+  document.getElementById('intro').classList.add('open');
+  setTimeout(() => {
+    currentScene = 0;
+    renderScene();
+    showScreen('scenes');
+  }, 1900);
+}
+
+function renderScene() {
+  const scene = scenes[currentScene];
+  document.getElementById('sceneNumber').textContent =
+    'ESCENA 0' + (currentScene + 1);
+  document.getElementById('sceneTitle').textContent = scene.title;
+  document.getElementById('sceneText').textContent = scene.text;
+
+  document.getElementById('sceneExtra').innerHTML = scene.extra
+    ? '<div class="scene-date">06 · 10 · 2026</div><div class="scene-subtitle">EL COMIENZO DE NUESTRA HISTORIA DE AMOR</div>'
+    : '';
+
+  document.getElementById('progressBar').style.width =
+    ((currentScene + 1) / scenes.length * 100) + '%';
+
+  document.getElementById('nextButton').textContent =
+    currentScene === scenes.length - 1
+      ? 'LEER CARTA FINAL ♥'
+      : 'SIGUIENTE ESCENA →';
+}
+
+function nextScene() {
+  if (currentScene < scenes.length - 1) {
+    currentScene++;
+    renderScene();
+  } else {
+    showScreen('letter');
+  }
+}
+
+function showCredits() {
+  showScreen('credits');
+}
+
+function restartMovie() {
+  document.getElementById('intro').classList.remove('open');
+  showScreen('intro');
+}
+</script>
+
+</body>
+  </html>
+    
